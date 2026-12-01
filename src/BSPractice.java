@@ -26,6 +26,21 @@ public class BSPractice {
     // Precondition: items must be sorted
     // Must run in O(log(n)) time where n = items.size()
     public static <T extends Comparable<T>> boolean contains(List<T> items, T toFind) {
+        int lo = 0;
+        int hi = items.size() - 1;
+        int mid_idx;
+        T mid_itm;
+        while (lo <= hi) {
+            mid_idx = lo + ((hi - lo) / 2);
+            mid_itm = items.get(mid_idx);
+            if (mid_itm == toFind) return true;
+            if (mid_itm.compareTo(toFind) < 0) {
+                lo = mid_idx + 1;
+            } else {
+                hi = mid_idx - 1;
+            }
+        }
+
         return false;
     }
 }
