@@ -1,4 +1,4 @@
-import java.util.ArrayList;
+ import java.util.ArrayList;
 import java.util.List;
 
 public class BSPractice {
@@ -12,6 +12,7 @@ public class BSPractice {
         System.out.println(contains(nums, 9));
         System.out.println(contains(nums, 10));
         System.out.println(contains(nums, 15));
+
         System.out.println("-----Should all be false-----");
         System.out.println(contains(nums, 1));
         System.out.println(contains(nums, 2));
@@ -19,13 +20,31 @@ public class BSPractice {
         System.out.println(contains(nums, 8));
         System.out.println(contains(nums, 12));
         System.out.println(contains(nums, 16));
-        System.out.println(contains(nums, 16));
         
     }
 
     // Precondition: items must be sorted
     // Must run in O(log(n)) time where n = items.size()
     public static <T extends Comparable<T>> boolean contains(List<T> items, T toFind) {
+        int l = 0;
+        int r = items.size()-1;
+        
+        while(l <= r){
+
+            int mid = l+ ((r-l)/2);
+
+            if(items.get(mid).compareTo(toFind) < 0){
+                l = mid +1;
+            }
+            if(items.get(mid).compareTo(toFind) > 0){
+                r = mid -1 ;
+            }
+
+            if(items.get(mid) == toFind ){
+                return true;
+            }
+        }
+
         return false;
     }
 }
